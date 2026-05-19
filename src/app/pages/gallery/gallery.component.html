@@ -1,0 +1,28 @@
+<section class="bg-[#0F0F0F] py-20 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <h1 class="text-4xl md:text-5xl font-serif text-[#C9A14A] mb-4">Gallery</h1>
+    <p class="text-white/80 text-lg">A visual journey through our finest creations</p>
+  </div>
+</section>
+
+<section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
+    <div
+      *ngFor="let image of images; index as i"
+      (click)="selectedIndex.set(i)"
+      class="break-inside-avoid cursor-pointer group overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300"
+    >
+      <img [src]="image" [alt]="'Gallery image ' + (i + 1)" class="w-full h-auto group-hover:scale-105 transition-transform duration-500" />
+    </div>
+  </div>
+</section>
+
+<div *ngIf="selectedIndex() !== null" class="fixed inset-0 z-50 flex items-center justify-center bg-black/95">
+  <button (click)="selectedIndex.set(null)" class="absolute top-4 right-4 p-2 bg-white/10 rounded-full hover:bg-white/20 transition-colors text-white text-3xl leading-none">×</button>
+  <button (click)="prev()" class="absolute left-4 p-3 bg-white/10 rounded-full hover:bg-white/20 transition-colors text-white text-5xl">‹</button>
+  <div class="max-w-5xl max-h-[90vh] px-4">
+    <img [src]="images[selectedIndex()!]" alt="Gallery image" class="max-w-full max-h-[90vh] object-contain" />
+    <p class="text-white text-center mt-4">{{ selectedIndex()! + 1 }} / {{ images.length }}</p>
+  </div>
+  <button (click)="next()" class="absolute right-4 p-3 bg-white/10 rounded-full hover:bg-white/20 transition-colors text-white text-5xl">›</button>
+</div>

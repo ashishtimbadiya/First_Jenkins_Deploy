@@ -1,0 +1,59 @@
+<footer class="bg-[#0F0F0F] text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <div class="text-2xl font-serif text-[#C9A14A] mb-4">LUMIÈRE</div>
+        <p class="text-sm text-gray-400">
+          Crafting timeless jewellery designs with precision and elegance since 1995.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-[#C9A14A] mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li *ngFor="let link of links">
+            <a [routerLink]="link.href" class="text-sm text-gray-400 hover:text-[#C9A14A] transition-colors">
+              {{ link.name }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-[#C9A14A] mb-4">Contact Us</h3>
+        <ul class="space-y-3">
+          <li class="flex items-start space-x-3 text-sm text-gray-400">
+            <lucide-icon [img]="icons.Phone" class="w-4 h-4 mt-0.5 flex-shrink-0"></lucide-icon>
+            <span>+1 (234) 567-8900</span>
+          </li>
+          <li class="flex items-start space-x-3 text-sm text-gray-400">
+            <lucide-icon [img]="icons.Mail" class="w-4 h-4 mt-0.5 flex-shrink-0"></lucide-icon>
+            <span>info@lumiere.com</span>
+          </li>
+          <li class="flex items-start space-x-3 text-sm text-gray-400">
+            <lucide-icon [img]="icons.MapPin" class="w-4 h-4 mt-0.5 flex-shrink-0"></lucide-icon>
+            <span>123 Luxury Avenue, New York, NY 10001</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-[#C9A14A] mb-4">Follow Us</h3>
+        <div class="flex space-x-4">
+          <a
+            *ngFor="let social of socials"
+            href="#"
+            [attr.aria-label]="social.label"
+            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#C9A14A] transition-colors"
+          >
+            <lucide-icon [img]="social.icon" class="w-5 h-5"></lucide-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 mt-8 pt-8 text-center text-sm text-gray-400">
+      <p>&copy; {{ year }} Lumière Jewellery. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

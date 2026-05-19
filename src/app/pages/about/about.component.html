@@ -1,0 +1,94 @@
+<section class="relative h-[400px] overflow-hidden">
+  <div class="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1584932357879-f91cd97a0eeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1920"
+      alt="Jewellery workshop"
+      class="w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/50"></div>
+  </div>
+  <div class="relative h-full flex items-center justify-center text-center px-4">
+    <div class="max-w-3xl">
+      <h1 class="text-4xl md:text-5xl font-serif text-white mb-4">Our Story</h1>
+      <p class="text-lg text-white/90">Three decades of crafting timeless elegance</p>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <h2 class="text-3xl md:text-4xl font-serif text-[#0F0F0F] mb-6">The Art of Timeless Beauty</h2>
+      <div class="space-y-4 text-gray-700">
+        <p>Founded in 1995, Lumière has been at the forefront of luxury jewellery design for over three decades. What began as a small atelier in New York has blossomed into a renowned name in fine jewellery.</p>
+        <p>Our founder, master jeweller Michael Laurent, envisioned a house where traditional craftsmanship meets contemporary design. Every piece we create tells a story, captures a moment, and celebrates the unique beauty of the person who wears it.</p>
+        <p>Today, we continue that legacy with a team of award-winning designers and master craftsmen who share the same passion for excellence.</p>
+      </div>
+    </div>
+    <div class="rounded-lg overflow-hidden shadow-xl">
+      <img
+        src="https://images.unsplash.com/photo-1628058405911-c11ef68d9516?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=800"
+        alt="Master craftsman at work"
+        class="w-full h-full object-cover"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-serif text-[#0F0F0F] mb-4">Our Values</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">The principles that guide every piece we create</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div *ngFor="let value of values" class="bg-white p-6 rounded-lg shadow-md text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#C9A14A]/10 flex items-center justify-center">
+          <lucide-icon [img]="value.icon" class="w-8 h-8 text-[#C9A14A]"></lucide-icon>
+        </div>
+        <h3 class="text-xl font-serif text-[#0F0F0F] mb-2">{{ value.title }}</h3>
+        <p class="text-gray-600">{{ value.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-serif text-[#0F0F0F] mb-4">Our Workshop</h2>
+    <p class="text-gray-600 max-w-2xl mx-auto">Where craftsmanship and artistry come together</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div *ngFor="let image of workshop" class="rounded-lg overflow-hidden shadow-lg">
+      <img [src]="image" alt="Workshop detail" class="w-full h-64 object-cover" />
+    </div>
+  </div>
+</section>
+
+<section class="bg-[#0F0F0F] py-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-serif text-[#C9A14A] mb-4">Our Journey</h2>
+      <p class="text-white/80">Milestones in our legacy of excellence</p>
+    </div>
+    <div class="space-y-8">
+      <div *ngFor="let item of timeline" class="flex items-start gap-6">
+        <div class="flex-shrink-0 w-24 text-right">
+          <span class="text-2xl font-serif text-[#C9A14A]">{{ item.year }}</span>
+        </div>
+        <div class="flex-shrink-0 w-4 h-4 rounded-full bg-[#C9A14A] mt-2"></div>
+        <div class="flex-1 pb-8 border-l-2 border-[#C9A14A]/30 pl-6 -ml-2">
+          <p class="text-white/90">{{ item.event }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-4 text-center">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="text-3xl font-serif text-[#0F0F0F] mb-6">Visit Our Showroom</h2>
+    <p class="text-gray-600 mb-8">Experience our collection in person and meet our expert team</p>
+    <a routerLink="/contact" class="inline-block px-8 py-3 bg-[#C9A14A] text-white rounded hover:bg-[#B89140] transition-colors">Schedule a Visit</a>
+  </div>
+</section>

@@ -1,0 +1,71 @@
+<section class="bg-[#0F0F0F] py-20 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <h1 class="text-4xl md:text-5xl font-serif text-[#C9A14A] mb-4">Our Designs</h1>
+    <p class="text-white/80 text-lg">Explore our curated collection of exquisite jewellery pieces</p>
+  </div>
+</section>
+
+<section class="py-8 px-4 border-b border-gray-200">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-wrap justify-center gap-4">
+      <button
+        *ngFor="let category of categories"
+        (click)="selectedCategory.set(category)"
+        class="px-6 py-2 rounded-full transition-all"
+        [ngClass]="selectedCategory() === category ? 'bg-[#C9A14A] text-white' : 'bg-gray-100 text-[#0F0F0F] hover:bg-gray-200'"
+      >
+        {{ category }}
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div
+      *ngFor="let design of filtered(); index as i"
+      (click)="open(i)"
+      class="group cursor-pointer overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300"
+    >
+      <div class="aspect-[3/4] overflow-hidden">
+        <img [src]="design.image" [alt]="design.title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+      </div>
+      <div class="p-4 bg-white">
+        <p class="text-[#C9A14A] text-sm mb-1">{{ design.category }}</p>
+        <h3 class="font-serif text-[#0F0F0F] mb-2">{{ design.title }}</h3>
+        <p class="text-gray-600 text-sm">{{ design.price }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div *ngIf="selected() as design" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
+  <div class="relative bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+    <button (click)="selected.set(null)" class="absolute top-4 right-4 z-10 p-2 bg-white rounded-full shadow-lg hover:bg-gray-100 transition-colors text-2xl leading-none">
+      ×
+    </button>
+
+    <div class="grid md:grid-cols-2 gap-8 p-8">
+      <div class="relative">
+        <img [src]="design.image" [alt]="design.title" class="w-full rounded-lg" />
+        <button (click)="prev()" class="absolute inset-y-0 left-0 my-auto h-12 px-3 bg-white/90 rounded-r-lg shadow-lg text-2xl">‹</button>
+        <button (click)="next()" class="absolute inset-y-0 right-0 my-auto h-12 px-3 bg-white/90 rounded-l-lg shadow-lg text-2xl">›</button>
+      </div>
+
+      <div class="flex flex-col justify-center">
+        <p class="text-[#C9A14A] mb-2">{{ design.category }}</p>
+        <h2 class="text-3xl font-serif text-[#0F0F0F] mb-4">{{ design.title }}</h2>
+        <p class="text-gray-600 mb-6">{{ design.description }}</p>
+        <p class="text-2xl font-serif text-[#C9A14A] mb-8">{{ design.price }}</p>
+        <div class="space-y-3">
+          <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" class="block w-full px-6 py-3 bg-[#C9A14A] text-white text-center rounded hover:bg-[#B89140] transition-colors">
+            Inquire on WhatsApp
+          </a>
+          <button class="w-full px-6 py-3 border-2 border-[#0F0F0F] text-[#0F0F0F] rounded hover:bg-[#0F0F0F] hover:text-white transition-colors">
+            Schedule Viewing
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

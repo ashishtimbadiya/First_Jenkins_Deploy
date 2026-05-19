@@ -1,0 +1,126 @@
+<section class="relative h-[400px] overflow-hidden">
+  <div class="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1584932357879-f91cd97a0eeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1920"
+      alt="Custom jewellery crafting"
+      class="w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/50"></div>
+  </div>
+  <div class="relative h-full flex items-center justify-center text-center px-4">
+    <div class="max-w-3xl">
+      <h1 class="text-4xl md:text-5xl font-serif text-white mb-4">Create Your Own Jewellery</h1>
+      <p class="text-lg text-white/90">Transform your vision into a timeless masterpiece</p>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-serif text-[#0F0F0F] mb-4">Our Custom Design Process</h2>
+    <p class="text-gray-600 max-w-2xl mx-auto">From concept to creation, we guide you through every step</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+    <div *ngFor="let step of steps; index as i" class="relative text-center">
+      <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-[#C9A14A]/10 flex items-center justify-center">
+        <lucide-icon [img]="step.icon" class="w-10 h-10 text-[#C9A14A]"></lucide-icon>
+      </div>
+      <div class="absolute top-10 left-1/2 w-full h-0.5 bg-[#C9A14A]/20 -z-10 hidden md:block"></div>
+      <div class="absolute -top-2 -left-4 w-10 h-10 rounded-full bg-[#C9A14A] text-white flex items-center justify-center font-serif text-xl">
+        {{ i + 1 }}
+      </div>
+      <h3 class="text-xl font-serif text-[#0F0F0F] mb-2">{{ step.title }}</h3>
+      <p class="text-gray-600">{{ step.description }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-gray-50 py-16 px-4">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl font-serif text-[#0F0F0F] mb-6">Why Choose Custom Design?</h2>
+        <ul class="space-y-4">
+          <li *ngFor="let reason of reasons" class="flex items-start">
+            <span class="text-[#C9A14A] mr-3 text-xl">✓</span>
+            <span class="text-gray-700">{{ reason }}</span>
+          </li>
+        </ul>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow-lg">
+        <img
+          src="https://images.unsplash.com/photo-1628058405911-c11ef68d9516?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=800"
+          alt="Jewellery craftsmanship"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-serif text-[#0F0F0F] mb-4">Start Your Custom Design</h2>
+    <p class="text-gray-600">Fill out the form below and we'll get back to you within 24 hours</p>
+  </div>
+  <form (ngSubmit)="submit()" class="bg-white shadow-lg rounded-lg p-8">
+    <div class="grid md:grid-cols-2 gap-6 mb-6">
+      <div>
+        <label class="block text-sm mb-2 text-[#0F0F0F]">Full Name *</label>
+        <input [(ngModel)]="form.name" name="name" required class="field" placeholder="John Doe" />
+      </div>
+      <div>
+        <label class="block text-sm mb-2 text-[#0F0F0F]">Phone Number *</label>
+        <input [(ngModel)]="form.phone" name="phone" type="tel" required class="field" placeholder="+1 (234) 567-8900" />
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <label class="block text-sm mb-2 text-[#0F0F0F]">Budget Range *</label>
+      <select [(ngModel)]="form.budget" name="budget" required class="field">
+        <option value="">Select budget range</option>
+        <option>Under $2,000</option>
+        <option>$2,000 - $5,000</option>
+        <option>$5,000 - $10,000</option>
+        <option>$10,000 - $20,000</option>
+        <option>Over $20,000</option>
+      </select>
+    </div>
+
+    <div class="mb-6">
+      <label class="block text-sm mb-2 text-[#0F0F0F]">Design Description *</label>
+      <textarea [(ngModel)]="form.description" name="description" required rows="5" class="field resize-none" placeholder="Describe your vision - occasion, style preferences, inspiration, etc."></textarea>
+    </div>
+
+    <div class="mb-8">
+      <label class="block text-sm mb-2 text-[#0F0F0F]">Upload Inspiration Images (Optional)</label>
+      <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-[#C9A14A] transition-colors">
+        <lucide-icon [img]="icons.Upload" class="w-10 h-10 mx-auto mb-3 text-gray-400"></lucide-icon>
+        <input type="file" id="image" (change)="fileChange($event)" accept="image/*" class="hidden" />
+        <label for="image" class="cursor-pointer text-[#C9A14A] hover:text-[#B89140]">Click to upload or drag and drop</label>
+        <p class="text-sm text-gray-500 mt-2">PNG, JPG up to 10MB</p>
+        <p *ngIf="fileName" class="text-sm text-[#0F0F0F] mt-3">Selected: {{ fileName }}</p>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-4">
+      <button type="submit" class="flex-1 px-8 py-3 bg-[#C9A14A] text-white rounded-lg hover:bg-[#B89140] transition-colors">Submit Inquiry</button>
+      <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" class="flex-1 px-8 py-3 border-2 border-[#25D366] text-[#25D366] rounded-lg hover:bg-[#25D366] hover:text-white transition-colors flex items-center justify-center gap-2">
+        <lucide-icon [img]="icons.MessageCircle" class="w-5 h-5"></lucide-icon>
+        WhatsApp Us
+      </a>
+    </div>
+  </form>
+</section>
+
+<section class="bg-[#0F0F0F] py-16 px-4">
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="text-3xl font-serif text-[#C9A14A] mb-4">Custom Design Gallery</h2>
+    <p class="text-white/80 mb-8">See some of our previous custom creations</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div *ngFor="let image of gallery" class="aspect-square overflow-hidden rounded-lg">
+        <img [src]="image" alt="Custom design" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,90 @@
+<section class="bg-[#0F0F0F] py-20 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <h1 class="text-4xl md:text-5xl font-serif text-[#C9A14A] mb-4">Contact Us</h1>
+    <p class="text-white/80 text-lg">We'd love to hear from you. Get in touch with our team.</p>
+  </div>
+</section>
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+    <div *ngFor="let info of contactInfo" class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition-shadow">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#C9A14A]/10 flex items-center justify-center">
+        <lucide-icon [img]="info.icon" class="w-7 h-7 text-[#C9A14A]"></lucide-icon>
+      </div>
+      <h3 class="font-serif text-[#0F0F0F] mb-3">{{ info.title }}</h3>
+      <p *ngFor="let detail of info.details" class="text-gray-600 text-sm">{{ detail }}</p>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-12">
+    <div>
+      <h2 class="text-3xl font-serif text-[#0F0F0F] mb-6">Send Us a Message</h2>
+      <form (ngSubmit)="submit()" class="space-y-6">
+        <div>
+          <label class="block text-sm mb-2 text-[#0F0F0F]">Full Name *</label>
+          <input [(ngModel)]="form.name" name="name" required class="field" placeholder="John Doe" />
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm mb-2 text-[#0F0F0F]">Email *</label>
+            <input [(ngModel)]="form.email" name="email" type="email" required class="field" placeholder="john@example.com" />
+          </div>
+          <div>
+            <label class="block text-sm mb-2 text-[#0F0F0F]">Phone</label>
+            <input [(ngModel)]="form.phone" name="phone" type="tel" class="field" placeholder="+1 (234) 567-8900" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm mb-2 text-[#0F0F0F]">Subject *</label>
+          <select [(ngModel)]="form.subject" name="subject" required class="field">
+            <option value="">Select a subject</option>
+            <option>General Inquiry</option>
+            <option>Custom Design</option>
+            <option>Schedule Appointment</option>
+            <option>Repair Services</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm mb-2 text-[#0F0F0F]">Message *</label>
+          <textarea [(ngModel)]="form.message" name="message" required rows="6" class="field resize-none" placeholder="Tell us how we can help you..."></textarea>
+        </div>
+        <button type="submit" class="w-full px-8 py-3 bg-[#C9A14A] text-white rounded-lg hover:bg-[#B89140] transition-colors">Send Message</button>
+      </form>
+    </div>
+
+    <div>
+      <h2 class="text-3xl font-serif text-[#0F0F0F] mb-6">Visit Our Showroom</h2>
+      <div class="mb-6">
+        <div class="rounded-lg overflow-hidden shadow-lg h-80 bg-gray-200">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.11976373946234!3d40.69766374865766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY!5e0!3m2!1sen!2sus!4v1234567890123"
+            width="100%"
+            height="100%"
+            style="border: 0"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Lumière Showroom Location"
+          ></iframe>
+        </div>
+      </div>
+      <div class="bg-[#0F0F0F] p-8 rounded-lg">
+        <h3 class="text-2xl font-serif text-[#C9A14A] mb-4">Prefer to Chat?</h3>
+        <p class="text-white/80 mb-6">Get instant answers to your questions via WhatsApp</p>
+        <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-6 py-3 bg-[#25D366] text-white rounded-lg hover:bg-[#20BA5A] transition-colors">
+          <lucide-icon [img]="icons.MessageCircle" class="w-6 h-6"></lucide-icon>
+          <span>Chat on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-gray-50 py-16 px-4">
+  <div class="max-w-5xl mx-auto text-center">
+    <h2 class="text-3xl font-serif text-[#0F0F0F] mb-6">Schedule a Private Consultation</h2>
+    <p class="text-gray-600 mb-8 max-w-2xl mx-auto">Book a one-on-one appointment with our expert jewellers to discuss your custom design, view our exclusive collection, or get professional advice.</p>
+    <button class="px-8 py-3 border-2 border-[#0F0F0F] text-[#0F0F0F] rounded-lg hover:bg-[#0F0F0F] hover:text-white transition-colors">Book Appointment</button>
+  </div>
+</section>

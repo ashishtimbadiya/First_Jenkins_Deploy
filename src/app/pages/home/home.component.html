@@ -1,0 +1,102 @@
+<section class="relative h-[600px] md:h-[700px] overflow-hidden">
+  <div class="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1777286577770-8032341c7e4d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1920"
+      alt="Luxury jewellery"
+      class="w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/40"></div>
+  </div>
+  <div class="relative h-full flex items-center justify-center text-center px-4">
+    <div class="max-w-3xl">
+      <h1 class="text-4xl md:text-6xl font-serif text-white mb-6">Crafting Timeless Jewellery Designs</h1>
+      <p class="text-lg md:text-xl text-white/90 mb-8">Experience luxury and elegance with our exclusive collection</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a routerLink="/designs" class="px-8 py-3 bg-[#C9A14A] text-white rounded hover:bg-[#B89140] transition-colors">View Designs</a>
+        <a routerLink="/custom" class="px-8 py-3 bg-white text-[#0F0F0F] rounded hover:bg-gray-100 transition-colors">Custom Order</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-serif text-[#0F0F0F] mb-4">Featured Designs</h2>
+    <p class="text-gray-600 max-w-2xl mx-auto">Discover our handpicked collection of exquisite jewellery pieces</p>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div *ngFor="let design of featured" class="group relative overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300">
+      <div class="aspect-[3/4] overflow-hidden">
+        <img [src]="design.image" [alt]="design.title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+        <p class="text-[#C9A14A] text-sm mb-1">{{ design.category }}</p>
+        <h3 class="text-white text-xl font-serif">{{ design.title }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="text-center mt-10">
+    <a routerLink="/designs" class="inline-block px-8 py-3 border-2 border-[#0F0F0F] text-[#0F0F0F] rounded hover:bg-[#0F0F0F] hover:text-white transition-colors">View All Designs</a>
+  </div>
+</section>
+
+<section class="bg-[#0F0F0F] py-20 px-4">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl md:text-4xl font-serif text-[#C9A14A] mb-6">Create Your Dream Jewellery</h2>
+    <p class="text-white/80 text-lg mb-8">Work with our master craftsmen to design a one-of-a-kind piece that tells your unique story</p>
+    <a routerLink="/custom" class="inline-block px-8 py-3 bg-[#C9A14A] text-white rounded hover:bg-[#B89140] transition-colors">Start Custom Design</a>
+  </div>
+</section>
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-serif text-[#0F0F0F] mb-4">Why Choose Us</h2>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div *ngFor="let item of why" class="text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#C9A14A]/10 flex items-center justify-center">
+        <lucide-icon [img]="item.icon" class="w-8 h-8 text-[#C9A14A]"></lucide-icon>
+      </div>
+      <h3 class="text-xl font-serif text-[#0F0F0F] mb-2">{{ item.title }}</h3>
+      <p class="text-gray-600">{{ item.description }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-serif text-[#0F0F0F] mb-4">Follow Us on Instagram</h2>
+    <p class="text-gray-600">@lumiere_jewellery</p>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+    <div *ngFor="let image of instagram; index as i" class="aspect-square overflow-hidden rounded-lg hover:opacity-80 transition-opacity cursor-pointer">
+      <img [src]="image" [alt]="'Instagram post ' + (i + 1)" class="w-full h-full object-cover" />
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-gray-50">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-serif text-[#0F0F0F] mb-4">What Our Clients Say</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div *ngFor="let testimonial of testimonials" class="bg-white p-6 rounded-lg shadow-md">
+      <div class="flex items-center mb-4">
+        <img [src]="testimonial.image" [alt]="testimonial.name" class="w-14 h-14 rounded-full object-cover mr-4" />
+        <div>
+          <h4 class="font-serif text-[#0F0F0F]">{{ testimonial.name }}</h4>
+          <div class="flex text-[#C9A14A]">★★★★★</div>
+        </div>
+      </div>
+      <p class="text-gray-600 italic">&quot;{{ testimonial.text }}&quot;</p>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 px-4 bg-white">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl md:text-4xl font-serif text-[#0F0F0F] mb-6">Ready to Find Your Perfect Piece?</h2>
+    <p class="text-gray-600 text-lg mb-8">Visit our showroom or get in touch with our team today</p>
+    <a routerLink="/contact" class="inline-block px-8 py-3 bg-[#0F0F0F] text-white rounded hover:bg-[#C9A14A] transition-colors">Contact Us</a>
+  </div>
+</section>
